@@ -1,10 +1,11 @@
 const nodemailer = require("nodemailer")
+const requireEnv = require("../config/env")
 
 module.exports = nodemailer.createTransport({
   host: "smtp.mailtrap.io",
   port: 2525,
   auth: {
-    user: "262d1ad40dd91e",
-    pass: "a628e4c4c36e67"
+    user: requireEnv("MAIL_USER"),
+    pass: requireEnv("MAIL_PASSWORD")
   }
 });

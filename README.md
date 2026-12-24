@@ -63,7 +63,7 @@ Este projeto foi desenvolvido com as seguintes tecnologias:
 
 Para clonar e executar essa aplicação você vai precisar dos seguintes softwares instalados em seu computador: 
 - [Git][git]
-- [Node][nodejs]
+- [Node][nodejs] (versão 20.12 ou superior)
 - [PostgreSQL][postgresql]
 
 ### :electric_plug: Instalar dependências
@@ -77,6 +77,9 @@ $ cd Foodfy
 
 # Instale as dependências:
 $ npm install
+
+# Crie o arquivo de configuração e preencha com os seus dados:
+$ cp .env.example .env
 ```
 
 ### Após instalar as dependências, deve-se configurar o banco de dados
@@ -120,7 +123,7 @@ pg_ctl -D /usr/local/var/postgres stop
 
 ### Utilizando o Postbird
 
-Após ligar o Postgres, abra o Postbird e crie um banco de dados, de nome foodfy. *As informações de usuário e senha do postgres estão no arquivo src/config/db.js*. <br>
+Após ligar o Postgres, abra o Postbird e crie um banco de dados, de nome foodfy. *O usuário e a senha do postgres devem ser informados no arquivo .env*. <br>
 Quando conectado, crie um banco de dados com o nome de foodfy. Após isso, importe um arquivo .sql e utilize o que está na raiz deste repositório. <br>
 Se não for possível realizar a importação, abra o arquivo sql e *copie toda a query* para a sessão de Query do Postbird e clique em Run Query<br>
 Caso as tabelas tenham sido criadas, a importação ocorreu com sucesso.

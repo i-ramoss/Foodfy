@@ -1,13 +1,14 @@
 const session = require("express-session")
 const pgSession = require("connect-pg-simple")(session)
 const db = require("./db")
+const requireEnv = require("./env")
 
 module.exports = session({
   store: new pgSession({
     pool: db
   }),
 
-  secret: "secret_key",
+  secret: requireEnv("SESSION_SECRET"),
 
   resave: false,
 
